@@ -1,70 +1,52 @@
-import React, { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { FileText, Download } from "lucide-react";
+import { Button } from "@/components/ui/button"
+import CornerFrame from "./CornerFrame"
+import { FileText, Download, ArrowUpRight } from "lucide-react"
 
 export default function Resume() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   return (
-    <section className="min-h-screen flex items-center justify-center py-16 relative">
-      <div
-        className={`
-          container max-w-4xl text-center
-          transition-all duration-1000 transform
-          ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
-        `}
-      >
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-12 text-foreground font-sans">
-          Resume
-        </h2>
+    <section className="container flex min-h-[calc(100vh-120px)] max-w-4xl flex-col justify-center py-10 sm:py-14">
+      <div className="relative overflow-hidden rounded-lg border border-border bg-background px-5 py-14 text-center sm:px-10 sm:py-20">
+        <CornerFrame />
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto px-4 mb-8">
-          <Button
-            variant="outline"
-            size="lg"
-            className="group w-full sm:w-auto text-nowrap transition-all duration-300 hover:-translate-y-0.5"
-            asChild
-          >
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center text-xl font-semibold"
-            >
-              <FileText size={24} className="mr-2 transition-transform duration-300 group-hover:scale-110" />
-              View Resume
-            </a>
-          </Button>
+        <div className="animate-rise">
+          <div className="flex items-center justify-center gap-3">
+            <span className="mono-ui text-[11px] tabular-nums text-muted-foreground/70">04</span>
+            <span className="h-px w-5 bg-border" />
+            <span className="label text-muted-foreground">resume</span>
+            <span className="h-px w-5 bg-border" />
+          </div>
 
-          <Button
-            size="lg"
-            className="group w-full sm:w-auto text-nowrap transition-all duration-300 hover:-translate-y-0.5"
-            asChild
-          >
-            <a
-              href="/resume.pdf"
-              download
-              className="flex items-center justify-center text-xl font-semibold"
-            >
-              <Download size={24} className="mr-2 transition-transform duration-300 group-hover:scale-110" />
-              Download Resume
-            </a>
-          </Button>
-        </div>
+          <h2 className="mt-6 text-[2rem] leading-[1.06] tracking-[-0.04em] text-foreground sm:text-[2.75rem]">
+            The one-page version
+          </h2>
 
-        {/* Add your resume content here if needed */}
+          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+            Everything above, condensed — experience, projects, and the stack,
+            formatted to be readable in about ninety seconds.
+          </p>
 
-        {/* Background gradients */}
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-1/3 h-1/3 bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-1/3 h-1/3 bg-secondary/10 rounded-full blur-3xl" />
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button size="lg" asChild className="group w-full sm:w-auto">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <FileText className="h-4 w-4" />
+                View resume
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </Button>
+
+            <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
+              <a href="/resume.pdf" download>
+                <Download className="h-4 w-4" />
+                Download PDF
+              </a>
+            </Button>
+          </div>
+
+          <p className="mono-ui mt-6 text-[11px] text-muted-foreground/60">
+            pdf · single page
+          </p>
         </div>
       </div>
     </section>
-  );
+  )
 }
-

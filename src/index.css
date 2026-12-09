@@ -1,158 +1,212 @@
-/* stylelint-disable at-rule-no-unknown */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* CSS Reset and Box Sizing */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ------------------------------------------------------------------
+   Design tokens — modelled on plivo.com's palette and type system.
+   Sora for display headings, Inter for body, JetBrains Mono for micro-UI.
+------------------------------------------------------------------- */
 
-/* Improved Transitions with Fallbacks */
-body {
-  transition: background-color 0.3s ease-in-out, 
-              color 0.3s ease-in-out;
-  -webkit-transition: background-color 0.3s ease-in-out, 
-                      color 0.3s ease-in-out;
-  /* Fallback background for older browsers */
-  background-color: #ffffff;
-  color: #000000;
-}
-
-/* Smooth Scrolling with Support Check */
-@media screen and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-/* Better Button and Link Interactions with Fallbacks */
-button, 
-a {
-  transition: all 0.2s ease-in-out;
-  -webkit-transition: all 0.2s ease-in-out;
-  /* Ensure clickable elements are obvious */
-  cursor: pointer;
-}
-
-/* Material UI Overrides with Specificity */
-.MuiTab-root {
-  outline: none !important;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Smooth Transition for Dark Mode with Fallbacks */
-.MuiPaper-root,
-.MuiCard-root,
-.MuiAppBar-root {
-  transition: background-color 0.3s ease-in-out, 
-              box-shadow 0.3s ease-in-out,
-              transform 0.2s ease-in-out !important;
-  -webkit-transition: background-color 0.3s ease-in-out, 
-                      box-shadow 0.3s ease-in-out,
-                      transform 0.2s ease-in-out !important;
-  /* Fallback background */
-  background-color: #ffffff;
-}
-
-/* Theme Variables with Fallbacks */
 @layer base {
   :root {
-    /* Original variables */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 240 10% 4%;
+    --surface: 240 5% 98%;
+    --surface-2: 240 6% 96%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 10% 4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 235 99% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 4%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 42%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --border-strong: 240 6% 80%;
+    --input: 240 6% 90%;
+    --ring: 235 99% 59%;
     --radius: 0.5rem;
-
-    /* Fallback values for older browsers */
-    --fallback-background: #ffffff;
-    --fallback-foreground: #000000;
-    --fallback-primary: #1a1a1a;
-    --fallback-secondary: #f5f5f5;
-  }
-
-  /* Dark mode with system preference fallback */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fallback-background: #000000;
-      --fallback-foreground: #ffffff;
-      --fallback-primary: #ffffff;
-      --fallback-secondary: #262626;
-    }
   }
 
   .dark {
-    /* Original dark mode variables */
-    --background: 0 0% 0%; /* solid black */
-    --foreground: 0 0% 100%;       /* pure white text */
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 220 14% 96%;        /* light gray for accents */
-    --primary-foreground: 0 0% 0%; /* black for contrast if needed */
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 225 18% 5%;
+    --foreground: 240 5% 96%;
+    --surface: 225 15% 8%;
+    --surface-2: 225 14% 11%;
+    --card: 225 15% 8%;
+    --card-foreground: 240 5% 96%;
+    --popover: 225 15% 8%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 236 100% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 14% 13%;
+    --secondary-foreground: 240 5% 96%;
+    --muted: 225 14% 13%;
+    --muted-foreground: 240 4% 64%;
+    --accent: 225 14% 13%;
+    --accent-foreground: 240 5% 96%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 12% 18%;
+    --border-strong: 225 10% 28%;
+    --input: 225 12% 18%;
+    --ring: 236 100% 66%;
   }
-}
 
-/* Base Styles with Fallbacks */
-@layer base {
   * {
-    /* Prevent iOS text size adjustment */
     -webkit-text-size-adjust: 100%;
+    border-color: hsl(var(--border));
   }
-  
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    /* Apply theme variables */
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    /* Improve text rendering */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    /* stylelint-disable-next-line at-rule-no-unknown */
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  /* Display type is Sora, set light and tight — plivo.com's headline rhythm. */
+  h1,
+  h2 {
+    font-family: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Thin, quiet scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border: 3px solid hsl(var(--background));
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.6);
   }
 }
 
-/* Print Media Query */
-@media print {
-  body {
-    background: none !important;
-    color: #000 !important;
+@layer components {
+  /* Micro-label: uppercase monospace, wide tracking. */
+  .label {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-feature-settings: "ss01", "cv01";
   }
-  
-  .MuiPaper-root,
-  .MuiCard-root,
-  .MuiAppBar-root {
-    box-shadow: none !important;
-    border: 1px solid #ddd;
+
+  /* Monospace UI text with the same font-features plivo uses. */
+  .mono-ui {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.01em;
+  }
+
+  /* Faint engineering grid that fades out at the edges. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 78%);
+  }
+
+  /* Hairline corner brackets, drawn with borders only. */
+  .corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: hsl(var(--foreground) / 0.3);
+    pointer-events: none;
+  }
+
+  .hairline-x {
+    height: 1px;
+    background: hsl(var(--border));
+  }
+}
+
+@layer utilities {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .delay-1 { animation-delay: 60ms; }
+  .delay-2 { animation-delay: 120ms; }
+  .delay-3 { animation-delay: 180ms; }
+  .delay-4 { animation-delay: 240ms; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

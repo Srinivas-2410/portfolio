@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react"
 
-const TOAST_REMOVE_DELAY = 1000000
+const TOAST_REMOVE_DELAY = 5000
 
 export function useToast() {
   const [toasts, setToasts] = useState([])
