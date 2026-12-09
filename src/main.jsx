@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { ToastProvider, ToastViewport, Toast } from './components/ui/Toast'
+import { ToastProvider, ToastViewport, Toast } from './components/ui/toast'
 import { useToast } from './components/ui/use-toast'
 
 function ToastManager() {

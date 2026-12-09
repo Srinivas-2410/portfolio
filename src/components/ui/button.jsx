@@ -1,26 +1,43 @@
 import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { cn } from "@/lib/utils"
 
 export const Button = React.forwardRef(
-  ({ className = "", variant = "default", size = "default", asChild = false, ...props }, ref) => {
-    const Comp = asChild ? "span" : "button"
-    let base =
-      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
-    let variants = {
-      default: "bg-primary text-primary-foreground hover:bg-primary/90",
-      secondary: "bg-secondary text-foreground hover:bg-secondary/80",
-      ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-      outline: "border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground",
+  (
+    { className, variant = "default", size = "default", asChild = false, ...props },
+    ref
+  ) => {
+    const Comp = asChild ? Slot : "button"
+
+    const base =
+      "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13.5px] font-medium leading-none transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:shrink-0"
+
+    const variants = {
+      default:
+        "bg-foreground text-background hover:bg-foreground/90",
+      primary:
+        "bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary:
+        "bg-surface-2 text-foreground hover:bg-muted border border-transparent",
+      outline:
+        "border border-border bg-background text-foreground hover:border-border-strong hover:bg-surface",
+      ghost:
+        "text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+      link:
+        "text-foreground underline-offset-4 hover:underline",
     }
-    let sizes = {
-      default: "h-10 px-4 py-2",
-      sm: "h-9 rounded-md px-3",
-      lg: "h-11 rounded-md px-8",
-      icon: "h-10 w-10",
+
+    const sizes = {
+      default: "h-10 px-4",
+      sm: "h-8 px-3 text-[12.5px]",
+      lg: "h-11 px-5",
+      icon: "h-9 w-9 p-0",
     }
+
     return (
       <Comp
         ref={ref}
-        className={`${base} ${variants[variant] || ""} ${sizes[size] || ""} ${className}`}
+        className={cn(base, variants[variant], sizes[size], className)}
         {...props}
       />
     )
